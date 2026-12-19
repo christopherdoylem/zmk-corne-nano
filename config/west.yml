@@ -1,6 +1,4 @@
 manifest:
-  defaults:
-    revision: v0.3
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
@@ -8,14 +6,24 @@ manifest:
       url-base: https://github.com/urob
     - name: mctechnology17
       url-base: https://github.com/mctechnology17
+    - name: cormoran
+      url-base: https://github.com/cormoran
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
     - name: zmk
       remote: zmkfirmware
+      # Pinned so a ZMK update can't change or break the build unannounced.
+      # 2026-12-06 main (same as the totem). To update: change it, rebuild, re-test.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
+    # Mac/Linux mode follows the Bluetooth slot. Pinned: reviewed at this commit.
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      revision: 92728246f80d327709839b2dbf5cf11880ff87e1
+    # Screen widgets. Its zmk-v0.4 line is the one for this (Zephyr 4.1) ZMK.
     - name: zmk-nice-oled
       remote: mctechnology17
-      revision: main
+      revision: ad9ee0e5a50e43c7ead4daafaf5a312ca3bb483c
   self:
     path: config
